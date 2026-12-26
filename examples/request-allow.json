@@ -1,0 +1,10 @@
+{
+    "action": "read",
+    "agent": "research-agent",
+    "entity": "personal",
+    "id": "req-single-allow",
+    "justification": "Read today's notes.",
+    "resource": "personal:/notes/today.md",
+    "risk": "low",
+    "tool": "filesystem.read"
+}

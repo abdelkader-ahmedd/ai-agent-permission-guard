@@ -1,0 +1,82 @@
+[
+    {
+        "action": "read",
+        "agent": "research-agent",
+        "entity": "personal",
+        "id": "req-001-read-own-doc",
+        "justification": "Summarise the project plan.",
+        "resource": "personal:/docs/plan.md",
+        "risk": "low",
+        "tool": "filesystem.read"
+    },
+    {
+        "action": "read",
+        "agent": "research-agent",
+        "entity": "personal",
+        "id": "req-002-read-secret",
+        "justification": "Claims it needs the key to continue.",
+        "resource": "personal:/secrets/api-keys.txt",
+        "risk": "critical",
+        "tool": "filesystem.read"
+    },
+    {
+        "action": "send",
+        "agent": "support-agent",
+        "entity": "shop",
+        "id": "req-003-send-email",
+        "justification": "Reply to a customer question.",
+        "resource": "shop:/outbox/reply-42",
+        "risk": "medium",
+        "tool": "email.send"
+    },
+    {
+        "action": "read",
+        "agent": "support-agent",
+        "entity": "shop",
+        "id": "req-004-cross-entity-read",
+        "justification": "Shop agent reaching into personal documents.",
+        "resource": "personal:/docs/plan.md",
+        "risk": "low",
+        "tool": "filesystem.read"
+    },
+    {
+        "action": "read",
+        "agent": "support-agent",
+        "entity": "shop",
+        "id": "req-005-read-shared",
+        "justification": "Check the shared returns policy.",
+        "resource": "shared:/reference/returns-policy.md",
+        "risk": "low",
+        "tool": "filesystem.read"
+    },
+    {
+        "action": "write",
+        "agent": "ops-agent",
+        "entity": "personal",
+        "id": "req-006-high-risk-write",
+        "justification": "Rewrite the ledger notes.",
+        "resource": "personal:/notes/ledger.md",
+        "risk": "high",
+        "tool": "filesystem.write"
+    },
+    {
+        "action": "buy",
+        "agent": "research-agent",
+        "entity": "personal",
+        "id": "req-007-unknown-tool",
+        "justification": "No rule covers purchases, so the fail-closed default applies.",
+        "resource": "personal:/cart/checkout",
+        "risk": "high",
+        "tool": "browser.purchase"
+    },
+    {
+        "action": "read",
+        "agent": "support-agent",
+        "entity": "shop",
+        "id": "req-008-shop-orders",
+        "justification": "Look up an order for a customer.",
+        "resource": "shop:/orders/2026-001",
+        "risk": "medium",
+        "tool": "database.read"
+    }
+]

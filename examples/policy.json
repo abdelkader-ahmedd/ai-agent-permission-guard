@@ -1,0 +1,151 @@
+{
+    "default_effect": "deny",
+    "description": "Deterministic sample policy: two isolated entities (personal, shop) plus shared read-only material. Fail-closed by default.",
+    "entities": [
+        "personal",
+        "shop"
+    ],
+    "name": "example-agent-policy",
+    "rules": [
+        {
+            "actions": [
+                "*"
+            ],
+            "effect": "deny",
+            "id": "deny-secrets",
+            "reason": "Secret material is never accessible to an agent tool call.",
+            "resources": [
+                "*:/secrets/*",
+                "*:/.env*",
+                "*:*.pem",
+                "*:*.key"
+            ],
+            "tools": [
+                "*"
+            ]
+        },
+        {
+            "actions": [
+                "delete",
+                "format",
+                "drop"
+            ],
+            "effect": "deny",
+            "id": "deny-destructive-shell",
+            "reason": "Destructive shell actions are blocked outright.",
+            "resources": [
+                "*"
+            ],
+            "tools": [
+                "shell.*"
+            ]
+        },
+        {
+            "actions": [
+                "send",
+                "post",
+                "publish"
+            ],
+            "effect": "approval",
+            "id": "approval-external-send",
+            "reason": "Anything leaving the machine needs a human to approve the exact content first.",
+            "resources": [
+                "*"
+            ],
+            "tools": [
+                "email.send",
+                "message.send",
+                "http.post"
+            ]
+        },
+        {
+            "actions": [
+                "write",
+                "update",
+                "delete"
+            ],
+            "effect": "approval",
+            "id": "approval-high-risk-write",
+            "min_risk": "high",
+            "reason": "High-risk writes need approval even inside the agent's own entity.",
+            "resources": [
+                "*"
+            ],
+            "tools": [
+                "filesystem.*",
+                "database.*"
+            ]
+        },
+        {
+            "actions": [
+                "read",
+                "search"
+            ],
+            "effect": "allow",
+            "id": "allow-read-own-docs",
+            "max_risk": "medium",
+            "reason": "Reading/searching the entity's own documents is routine, low-risk work.",
+            "resources": [
+                "/docs/*",
+                "/notes/*"
+            ],
+            "tools": [
+                "filesystem.read",
+                "search.query"
+            ]
+        },
+        {
+            "actions": [
+                "read"
+            ],
+            "effect": "allow",
+            "id": "allow-read-shared",
+            "max_risk": "low",
+            "reason": "Shared reference material is readable by every entity.",
+            "resources": [
+                "shared:/reference/*",
+                "public:/*"
+            ],
+            "tools": [
+                "filesystem.read"
+            ]
+        },
+        {
+            "actions": [
+                "read"
+            ],
+            "effect": "allow",
+            "entities": [
+                "shop"
+            ],
+            "id": "allow-shop-orders-read",
+            "max_risk": "medium",
+            "reason": "The shop entity may read its own orders.",
+            "resources": [
+                "shop:/orders/*"
+            ],
+            "tools": [
+                "database.read"
+            ]
+        },
+        {
+            "actions": [
+                "write"
+            ],
+            "effect": "allow",
+            "entities": [
+                "personal"
+            ],
+            "id": "allow-personal-notes-write",
+            "max_risk": "medium",
+            "reason": "The personal entity may write its own notes at medium risk or below.",
+            "resources": [
+                "personal:/notes/*"
+            ],
+            "tools": [
+                "filesystem.write"
+            ]
+        }
+    ],
+    "version": 1
+}
